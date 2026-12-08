@@ -117,16 +117,3 @@ class LogParser:
         print("Lines read:", self.lines_read)
         print("Lines recognized:", self.lines_recognized)
         print("Lines ignored:", self.lines_ignored)
-
-
-def main():
-    file_path = Path("OpenSSH_2k.log")
-    parser = LogParser(file_path)
-    for entry in parser.parse():
-        print(entry)
-
-    parser.show_statistics()
-
-
-if __name__ == "__main__":
-    main()

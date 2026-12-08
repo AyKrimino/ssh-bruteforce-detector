@@ -1,6 +1,7 @@
 import argparse
 from datetime import datetime
 from pathlib import Path
+from main import LogParser, YEAR
 
 from main import LogParser
 from detection import (BruteForceDetector, UserEnumerationDetector,
@@ -37,7 +38,7 @@ def write_report(path, args, parser, df, alerts, file_hash):
     lines.append("- Analysis date: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     lines.append("- Analyzed file: " + str(args.file))
     lines.append("- SHA-256: `" + file_hash + "`")
-    lines.append("- Year assumed (logs have no year): 2024")
+    lines.append("- Year assumed (logs have no year): " + str(YEAR))
     lines.append("- Lines read: " + str(parser.lines_read))
     lines.append("- Lines recognized: " + str(parser.lines_recognized))
     lines.append("- Lines ignored: " + str(parser.lines_ignored))

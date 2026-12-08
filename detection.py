@@ -63,6 +63,8 @@ class BruteForceDetector(Detector):
                     # Same attack still going on: update the alert
                     active[e.ip].end = e.date_time
                     active[e.ip].count = max(active[e.ip].count, len(window))
+                    if active[e.ip].count >= 3 * self.threshold:
+                        active[e.ip].severity = Severity.HIGH
                 else:
                     severity = Severity.MEDIUM
                     if len(window) >= 3 * self.threshold:
