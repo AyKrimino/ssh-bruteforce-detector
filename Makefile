@@ -1,10 +1,10 @@
-# Run the main program
 run:
-	python main.py
+	python report.py
 
-# Run unit tests
 test:
 	pytest -v
 
-# Run the main program and tests
-all: run test
+bandit:
+	bandit main.py detection.py analysis.py report.py -f txt -o bandit_report.txt
+
+all: run test bandit

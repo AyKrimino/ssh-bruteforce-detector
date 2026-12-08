@@ -2,6 +2,9 @@ from pathlib import Path
 import re
 from dataclasses import dataclass
 from enum import Enum
+from datetime import datetime
+
+YEAR = 2024  # logs without date. 2024 fallback
 
 class EventType(Enum):
     FAILED_EXISTING_USER = "Failed password - Existing user"
@@ -13,7 +16,7 @@ class EventType(Enum):
 
 @dataclass(frozen=True)
 class LogEntry:
-    date_time: str
+    date_time: datetime
     ip: str
     username: str
     event: EventType
@@ -34,7 +37,11 @@ class LogParser:
     def parse_line(self, line):
 
         # Extract date and time
-        date_time = re.search(r'^(\w+\s+\d+\s+\d+:\d+:\d+)', line)
+        date_match = re.search(r'^(\w+\s+\d+\s+\d+:\d+:\d+)', line)
+
+        date_time = None
+        if date_match:
+            date_time = datetime.strptime(str(YEAR) + " " + date_match.group(1), "%Y %b %d %H:%M:%S")
 
         # Extract IP address
         ip = re.search(r'(\d{1,3}(?:\.\d{1,3}){3})', line)
@@ -80,7 +87,7 @@ class LogParser:
             event = EventType.AUTHENTICATION_FAILURE
 
         return LogEntry(
-            date_time=date_time.group(1) if date_time else None,
+            date_time=date_time,
             ip=ip.group(1) if ip else None,
             username=username,
             event=event
